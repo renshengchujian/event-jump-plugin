@@ -1,0 +1,57 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.jack.leaning.spring-event-jump-plugin</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Spring Event Jump Plugin</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/huangjie">Huangjie</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        Spring Event Jump Plugin - 提供Spring事件跳转功能<br>
+        帮助开发者快速从Spring事件类跳转到对应的事件处理器方法<br>
+        <em>Features:</em><br>
+        • 智能事件检测 - 自动识别ApplicationEvent子类<br>
+        • 精确方法匹配 - 查找参数包含事件类的方法<br>
+        • 注解验证 - 检查@EventListener注解<br>
+        • 快捷键跳转 (Ctrl+Alt+G)<br>
+        • 支持多种元素类型 - 类名、方法、变量等
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+    <depends>com.intellij.java.ide</depends>
+    
+    <!-- 版本兼容性 -->
+    <idea-version since-build="242" until-build="251.*"/>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 注册服务 -->
+        <projectService serviceImplementation="com.jack.leaning.eventjumpplugin.EventJumpService"/>
+        
+        <!-- 注册行标记提供器 -->
+        <codeInsight.lineMarkerProvider language="JAVA" implementationClass="com.jack.leaning.eventjumpplugin.EventJumpLineMarkerProvider"/>
+    </extensions>
+
+    <!-- Actions -->
+    <actions>
+        <!-- Spring事件跳转动作 -->
+        <action id="SpringEventJumpAction" 
+                class="com.jack.leaning.eventjumpplugin.SpringEventJumpAction"
+                text="Spring Event Jump"
+                description="Spring事件跳转 - 从事件类跳转到事件处理器方法">
+<!--            <add-to-group group-id="EditMenu" anchor="first"/>-->
+<!--            <add-to-group group-id="CodeMenu" anchor="first"/>-->
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt G"/>
+        </action>
+    </actions>
+</idea-plugin>

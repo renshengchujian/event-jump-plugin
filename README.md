@@ -145,10 +145,6 @@ src/main/kotlin/com/jack/leaning/eventjumpplugin/
 
 MIT License
 
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
 ## 更新日志
 
 ### 1.0.0
@@ -157,4 +153,3 @@ MIT License
 - 支持快捷键和图标跳转
 - 智能事件检测和处理器匹配
 - 支持 IntelliJ IDEA 2024.2+ 版本
-# event-jump-plugin
